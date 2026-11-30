@@ -1,0 +1,14 @@
+{
+  "name": "floor-plate-generator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Floor plate boundary + unit count + mix -> plans warped from drawn units, from a knowledge graph of the PIVOT and planner data.",
+  "scripts": {
+    "test": "node tests/generator.test.js && node tests/stress.js 40",
+    "stress": "node tests/stress.js 150",
+    "build:html": "node tools/build_html.js",
+    "build:kg": "node tools/build_kg.js",
+    "sheet": "node tools/sheet.js"
+  },
+  "engines": { "node": ">=16" }
+}
