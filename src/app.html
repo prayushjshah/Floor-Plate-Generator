@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floor Plate Generator</title>
+<meta name="description" content="Define a floor plate boundary, a number of units and a unit mix; get a plan built from a knowledge graph of drawn plates, units and rooms.">
+<style>/*CSS*/</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>Floor Plate Generator</b><span id="kgCount" class="muted"></span></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="gen" class="on">Generate</button>
+    <button role="tab" data-tab="graph">Knowledge graph</button>
+    <button role="tab" data-tab="data">Data</button>
+  </nav>
+</header>
+
+<main id="tab-gen" class="tab gen">
+  <aside class="panel left">
+    <section>
+      <h3>Boundary</h3>
+      <div class="chips" id="presets"></div>
+      <div class="row2">
+        <button class="btn" id="drawBtn" title="Click on the plan to place corners. Click the first corner or press Enter to close.">Draw</button>
+        <label class="btn file">Import DXF<input type="file" id="dxfFile" accept=".dxf"></label>
+      </div>
+      <label class="field">Plate area
+        <span class="inp"><input id="plateArea" type="number" min="60" max="6000" step="10"><i>m²</i></span>
+      </label>
+      <p class="hint" id="bHint">Drag a corner to reshape. Double-click a corner to delete it, or an edge to add one.</p>
+    </section>
+    <section>
+      <h3>Units per floor</h3>
+      <div class="stepper big">
+        <button data-n="-1" aria-label="Fewer units">−</button>
+        <output id="nUnits">6</output>
+        <button data-n="1" aria-label="More units">+</button>
+      </div>
+      <p class="hint" id="nHint"></p>
+    </section>
+    <section>
+      <h3>Unit mix</h3>
+      <table class="mix" id="mix"></table>
+      <p class="hint">Sizes start at the median of the drawings. Each unit includes its internal walls and balcony.</p>
+    </section>
+    <div id="verdict" class="verdict"></div>
+  </aside>
+
+  <section class="stage">
+    <div class="stagebar">
+      <div class="opts" id="opts"></div>
+      <div class="spacer"></div>
+      <button class="btn sm" id="fitBtn">Fit</button>
+      <button class="btn sm" id="lblBtn" aria-pressed="true">Labels</button>
+      <div class="menu">
+        <button class="btn sm primary" id="expBtn">Export</button>
+        <div class="dropdown" id="expMenu" hidden>
+          <button data-exp="dxf">Drawing (.dxf)<small>Double-line walls, layers FG-*</small></button>
+          <button data-exp="plan">Parametric Planner plan (.plan.json)<small>Keep editing walls, areas and BHKs</small></button>
+          <button data-exp="svg">Vector image (.svg)</button>
+          <button data-exp="json">Result data (.json)</button>
+        </div>
+      </div>
+    </div>
+    <div class="canvas" id="canvas"><svg id="view" xmlns="http://www.w3.org/2000/svg"></svg><div id="busy" class="busy" hidden>Planning…</div><div id="drawHelp" class="drawhelp" hidden>Click to place corners. Click the first corner or press Enter to close. Esc cancels.</div></div>
+  </section>
+
+  <aside class="panel right" id="report"></aside>
+</main>
+
+<main id="tab-graph" class="tab graph" hidden>
+  <aside class="panel left">
+    <section>
+      <h3>Show</h3>
+      <div class="scope" id="scope"></div>
+      <label class="field">Search<span class="inp"><input id="gSearch" type="search" placeholder="bedroom, 3BHK, cruciform…"></span></label>
+      <div id="gResults" class="results"></div>
+    </section>
+    <section><h3>Node types</h3><div id="legend" class="legend"></div></section>
+    <section><h3>Links</h3><div id="legendE" class="legend"></div></section>
+  </aside>
+  <section class="stage"><canvas id="gc"></canvas><div class="gtip" id="gtip" hidden></div></section>
+  <aside class="panel right" id="ginfo"></aside>
+</main>
+
+<main id="tab-data" class="tab data" hidden><div id="dataBody" class="databody"></div></main>
+
+<script type="application/json" id="kg">/*KG*/</script>
+<script>/*GEN*/</script>
+<script>/*RENDER*/</script>
+<script>/*GRAPH*/</script>
+<script>/*APP*/</script>
+</body>
+</html>
