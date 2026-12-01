@@ -2,6 +2,12 @@
 
 Set a floor plate boundary, a number of units and a unit mix. It returns up to four plans built from a knowledge graph of your drawn plates, units and rooms.
 
+<!-- demo-gif:start -->
+<p align="center">
+  <img src="docs/demo.gif" alt="Floor Plate Generator: switching plate shapes, unit counts and plan options, reshaping the boundary, then the knowledge graph" width="100%">
+</p>
+<!-- demo-gif:end -->
+
 **To run it:** open `index.html`. It is one self-contained file, with the graph embedded as JSON. It needs no server, no install and no internet.
 
 ## Using it
