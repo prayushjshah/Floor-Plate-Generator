@@ -89,10 +89,9 @@ node tests/stress.js 150
 ## Repository
 
 - **Run:** open `index.html` (or double-click `START.bat`). It needs no server.
-- **Deploy:** pushing to `main` runs the tests and publishes the app to GitHub Pages (`.github/workflows/pages.yml`). Turn Pages on once under *Settings → Pages → Source: GitHub Actions*.
 - **Test:** `npm test` runs the generator tests and a 40-plate stress run (Node 16+, no dependencies). CI also checks that `index.html` is exactly what `tools/build_html.js` builds from `src/`, so edit `src/` and rebuild rather than editing `index.html`.
 - **Branches:** `main` is the working app (tag `v1.0.0`); `develop` takes the next changes before they are merged.
 - **The planner check:** the test suite's independent check runs the plans through the Parametric Planner's engine. It runs only when the planner sits beside this folder, so CI skips it. To run it, and to rebuild the graph with `tools/build_kg.js`, recreate the original workspace from the archives:
   1. clone `PIVOT` (it holds `handover/` and `pivot-rules/`);
   2. inside it, clone `Parametric-Planner` as `parametric_planner/` and this repository as `floorplan_graph/`.
-- **Review sheet:** `node tools/sheet.js` renders every test brief to `data/sheet.html` (not committed; the archive has a copy under `release-assets/`).
+- **Review sheet:** `node tools/sheet.js` renders every test brief to `data/sheet.html` (not committed; attached to the `v1.0.0` GitHub Release).
